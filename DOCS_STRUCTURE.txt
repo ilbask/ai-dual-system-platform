@@ -1,0 +1,160 @@
+📚 智能旅游推荐系统 - 文档结构图
+═══════════════════════════════════════════════════════════════
+
+📊 整理成果：46 个文档，12500+ 行，4 个专题目录
+
+═══════════════════════════════════════════════════════════════
+
+🌳 文档树状结构
+───────────────────────────────────────────────────────────────
+
+LLM_integrated/
+│
+├── 📄 根目录核心文档（7 个）
+│   │
+│   ├── README.md                      [650+ 行] 🏠 项目主文档
+│   ├── DOCUMENTATION.md               [400+ 行] 📚 文档总览
+│   ├── DOCS_INDEX.md                  [300+ 行] 🔍 快速索引
+│   ├── CACHE_SYSTEM_OVERVIEW.md       [500+ 行] ⚡ 缓存完整说明
+│   ├── DOCS_ORGANIZATION.md           [400+ 行] 📋 整理报告
+│   ├── DOCS_MAP.md                    [400+ 行] 🗺️ 文档地图
+│   └── SERVICE_STATUS.md              [200+ 行] 📊 服务状态
+│
+└── 📂 docs/                           [文档目录]
+    │
+    ├── 📂 cache/                       ⚡ 缓存系统（13 个，3900+ 行）
+    │   │
+    │   ├── README.md                  [200+ 行] 📌 缓存文档索引
+    │   │
+    │   ├── 🚀 快速开始（3 个）
+    │   │   ├── START_WITH_CACHE.md    [300+ 行] 3 分钟体验
+    │   │   ├── CACHE_USAGE_GUIDE.md   [400+ 行] 使用指南
+    │   │   └── CACHE_QUICK_REF.md     [200+ 行] 快速参考
+    │   │
+    │   ├── 📘 核心文档（3 个）
+    │   │   ├── CACHE_SYSTEM.md        [500+ 行] 系统文档
+    │   │   ├── CACHE_WORKFLOW.md      [400+ 行] 工作流程
+    │   │   └── CACHE_ARCHITECTURE.md  [500+ 行] 架构设计
+    │   │
+    │   └── 📊 参考资料（6 个）
+    │       ├── CACHE_FEATURE_SUMMARY.md        [300+ 行]
+    │       ├── CHANGELOG_CACHE.md              [200+ 行]
+    │       ├── CACHE_IMPLEMENTATION_REPORT.md  [400+ 行]
+    │       ├── CACHE_PROJECT_SUMMARY.md        [400+ 行]
+    │       ├── CACHE_FILES_LIST.md             [300+ 行]
+    │       └── CURRENT_STATUS.md               [100+ 行]
+    │
+    ├── 📂 genspark/                    🌟 Genspark AI（4 个，800+ 行）
+    │   │
+    │   ├── README.md                  [150+ 行] 📌 Genspark 文档索引
+    │   ├── DEPLOY_GENSPARK_GUIDE.md   [300+ 行] 部署指南
+    │   ├── SWITCH_TO_GENSPARK.md      [200+ 行] 切换指南
+    │   └── CHANGELOG_GENSPARK.md      [150+ 行] 更新日志
+    │
+    ├── 📂 installation/                🔧 安装部署（5 个，1100+ 行）
+    │   │
+    │   ├── README.md                  [150+ 行] 📌 安装文档索引
+    │   ├── INSTALL_DOCKER.md          [300+ 行] Docker 安装
+    │   ├── DOWNLOAD_DOCKER.md         [200+ 行] Docker 下载
+    │   ├── INSTALL_DOCKER_FOR_YOUR_MAC.md [250+ 行] Mac 专用
+    │   └── INSTALLATION_FLOWCHART.md  [200+ 行] 安装流程图
+    │
+    ├── 📂 guides/                      📖 使用指南（4 个，1050+ 行）
+    │   │
+    │   ├── README.md                  [100+ 行] 📌 指南文档索引
+    │   ├── HTML_GENERATION_GUIDE.md   [400+ 行] HTML 生成
+    │   ├── FRONTEND_OPTIMIZATION.md   [300+ 行] 前端优化
+    │   └── OPTIMIZATION_COMPLETE.md   [250+ 行] 优化报告
+    │
+    └── 📄 其他文档（9 个，2800+ 行）
+        │
+        ├── QUICK_START_WEB.md         [200+ 行] Web 快速开始
+        ├── START_TRAVEL_SYSTEM.md     [150+ 行] 旅游系统说明
+        │
+        ├── Genspark 相关（4 个）
+        │   ├── GENSPARK_INTEGRATION.md [600+ 行] 主文档
+        │   ├── GENSPARK_QUICK_REF.md   [200+ 行] 快速参考
+        │   ├── GENSPARK_INTEGRATION_SUMMARY.md [300+ 行]
+        │   └── GENSPARK_5MIN_GUIDE.md  [150+ 行]
+        │
+        └── 技术文档（3 个）
+            ├── TONGYI_SOURCE_ANALYSIS.md [750+ 行] 源码分析
+            ├── README_TONGYI_ANALYSIS.md [100+ 行]
+            └── OPTIMIZATION_SUMMARY.md   [200+ 行]
+
+───────────────────────────────────────────────────────────────
+📊 统计数据
+───────────────────────────────────────────────────────────────
+
+文档分布：
+  根目录：7 个（2850+ 行）
+  docs/：9 个（2800+ 行）
+  docs/cache/：13 个（3900+ 行）
+  docs/genspark/：4 个（800+ 行）
+  docs/installation/：5 个（1100+ 行）
+  docs/guides/：4 个（1050+ 行）
+  ─────────────────────────
+  总计：42 个（12500+ 行）
+
+索引文档：7 个
+  主索引：3 个（DOCUMENTATION, DOCS_INDEX, CACHE_SYSTEM_OVERVIEW）
+  专题索引：4 个（各目录 README.md）
+
+───────────────────────────────────────────────────────────────
+🎯 导航系统
+───────────────────────────────────────────────────────────────
+
+三层导航：
+  第一层：主索引（3 个）
+    ├── DOCUMENTATION.md      → 完整导航（按类型）
+    ├── DOCS_INDEX.md         → 快速索引（按需求）
+    └── CACHE_SYSTEM_OVERVIEW.md → 缓存完整说明
+
+  第二层：专题索引（4 个）
+    ├── docs/cache/README.md
+    ├── docs/genspark/README.md
+    ├── docs/installation/README.md
+    └── docs/guides/README.md
+
+  第三层：具体文档（35 个）
+    └── 各专题目录下的具体文档
+
+───────────────────────────────────────────────────────────────
+🚀 快速访问
+───────────────────────────────────────────────────────────────
+
+主要入口：
+  📖 README.md              → 项目主文档
+  📚 DOCUMENTATION.md       → 文档总览
+  🔍 DOCS_INDEX.md          → 快速索引
+  🗺️ DOCS_MAP.md            → 文档地图
+
+专题文档：
+  ⚡ docs/cache/            → 缓存系统（13 个）
+  🌟 docs/genspark/         → Genspark AI（4 个）
+  🔧 docs/installation/     → 安装部署（5 个）
+  📖 docs/guides/           → 使用指南（4 个）
+
+快速开始：
+  🚀 docs/cache/START_WITH_CACHE.md      → 3 分钟体验
+  📖 docs/QUICK_START_WEB.md             → 5 分钟部署
+  🏠 README.md                           → 10 分钟了解
+
+───────────────────────────────────────────────────────────────
+✅ 优化完成
+───────────────────────────────────────────────────────────────
+
+优化时间：2026-01-28
+文档总数：46 个
+总行数：12500+
+专题目录：4 个
+索引文档：7 个
+状态：✅ 完成
+
+核心价值：
+  ✅ 根目录精简 53%
+  ✅ 分类清晰明确
+  ✅ 索引完善便捷
+  ✅ 导航灵活高效
+
+═══════════════════════════════════════════════════════════════

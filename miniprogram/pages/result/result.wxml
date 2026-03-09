@@ -1,0 +1,77 @@
+<!--result.wxml-->
+<view class="container">
+  <!-- 查询信息 -->
+  <view class="query-card">
+    <view class="query-label">您的需求</view>
+    <view class="query-text">{{query}}</view>
+  </view>
+
+  <!-- 推荐结果 -->
+  <view class="result-section" wx:if="{{result}}">
+    <!-- 综合推荐 -->
+    <view class="card" wx:if="{{result.综合推荐}}">
+      <view class="card-title">🎯 综合推荐</view>
+      <view class="card-content">{{result.综合推荐}}</view>
+    </view>
+
+    <!-- 各平台推荐 -->
+    <view class="platforms-section">
+      <view class="section-title">🌐 各平台推荐</view>
+      
+      <!-- 小红书 -->
+      <view class="platform-card" wx:if="{{result.小红书推荐}}">
+        <view class="platform-header">
+          <view class="platform-icon">📕</view>
+          <view class="platform-name">小红书</view>
+        </view>
+        <view class="platform-content">{{result.小红书推荐}}</view>
+      </view>
+
+      <!-- 马蜂窝 -->
+      <view class="platform-card" wx:if="{{result.马蜂窝推荐}}">
+        <view class="platform-header">
+          <view class="platform-icon">🐝</view>
+          <view class="platform-name">马蜂窝</view>
+        </view>
+        <view class="platform-content">{{result.马蜂窝推荐}}</view>
+      </view>
+
+      <!-- 携程 -->
+      <view class="platform-card" wx:if="{{result.携程推荐}}">
+        <view class="platform-header">
+          <view class="platform-icon">✈️</view>
+          <view class="platform-name">携程</view>
+        </view>
+        <view class="platform-content">{{result.携程推荐}}</view>
+      </view>
+
+      <!-- 去哪儿 -->
+      <view class="platform-card" wx:if="{{result.去哪儿推荐}}">
+        <view class="platform-header">
+          <view class="platform-icon">🎫</view>
+          <view class="platform-name">去哪儿</view>
+        </view>
+        <view class="platform-content">{{result.去哪儿推荐}}</view>
+      </view>
+
+      <!-- 驴妈妈 -->
+      <view class="platform-card" wx:if="{{result.驴妈妈推荐}}">
+        <view class="platform-header">
+          <view class="platform-icon">🦙</view>
+          <view class="platform-name">驴妈妈</view>
+        </view>
+        <view class="platform-content">{{result.驴妈妈推荐}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="action-btn btn-secondary" bindtap="onCopy">
+      📋 复制结果
+    </button>
+    <button class="action-btn btn-primary" bindtap="onNewSearch">
+      🔍 新的搜索
+    </button>
+  </view>
+</view>

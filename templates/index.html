@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能旅游建议系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .input-section {
+            margin-bottom: 30px;
+        }
+
+        .input-section label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        #queryInput {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #queryInput:focus {
+            border-color: #667eea;
+        }
+
+        #submitBtn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #submitBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #submitBtn:disabled, #generateHtmlBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        #generateHtmlBtn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00c4a7 0%, #00a896 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        #generateHtmlBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 196, 167, 0.4);
+        }
+
+        .examples {
+            margin-top: 15px;
+        }
+
+        .examples p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .example-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chip:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading p {
+            margin-top: 20px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .platform-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .platform-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .platform-card h3 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .platform-card .destinations {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .platform-card .feature {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .platform-card .audience {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .ai-advice {
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 2px solid #667eea20;
+        }
+
+        .ai-advice h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ai-advice h3 .ai-badge {
+            background: #667eea;
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        
+        .cache-stats {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .cache-stats h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .cache-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .cache-stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .cache-stat-item .label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .cache-stat-item .value {
+            color: #667eea;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .cache-buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .cache-btn {
+            padding: 8px 16px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .cache-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .cache-indicator {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #4caf50;
+            color: white;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .ai-advice-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .ai-advice-content h4 {
+            color: #667eea;
+            font-size: 18px;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+            padding-left: 12px;
+            border-left: 4px solid #667eea;
+            background: #667eea05;
+            padding: 12px 12px 12px 16px;
+            border-radius: 6px;
+        }
+        
+        .ai-advice-content ul, .ai-advice-content ol {
+            margin: 15px 0 15px 0;
+            padding-left: 25px;
+            background: white;
+            padding: 15px 15px 15px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .ai-advice-content li {
+            margin: 10px 0;
+            line-height: 1.7;
+            position: relative;
+        }
+        
+        .ai-advice-content li::marker {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .ai-advice-content p {
+            margin: 12px 0;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .ai-advice-content strong {
+            color: #764ba2;
+            font-weight: 600;
+            background: #764ba210;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .ai-advice-content .highlight {
+            background: #fff3cd;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .ai-advice-content .destination-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin: 0 5px;
+            font-weight: 500;
+        }
+
+        .error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌏 智能旅游建议系统</h1>
+            <p>AI + 多平台数据，为您量身定制最佳旅行方案</p>
+        </div>
+
+        <div class="main-card">
+            <div class="input-section">
+                <label for="queryInput">💬 告诉我您的旅行需求：</label>
+                <div class="input-group">
+                    <input type="text" id="queryInput" placeholder="例如：想去海边度假，放松心情，预算5000元左右" />
+                    <button id="submitBtn" onclick="getAdvice()">获取建议</button>
+                    <button id="generateHtmlBtn" onclick="generateHTML()" style="background: linear-gradient(135deg, #00c4a7 0%, #00a896 100%);">生成网页</button>
+                </div>
+                <div class="examples">
+                    <p>💡 示例需求（点击快速填入）：</p>
+                    <div class="example-chips" id="exampleChips"></div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>正在为您生成旅行建议...</p>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <h2 class="result-title">📊 综合旅游建议</h2>
+                
+                <div id="platformSection">
+                    <h3 style="color: #666; margin-bottom: 20px;">各大旅游平台推荐：</h3>
+                    <div class="platform-cards" id="platformCards"></div>
+                </div>
+
+                <div class="ai-advice" id="aiAdvice">
+                    <h3>
+                        🤖 <span id="aiEngineName">AI 智能分析</span>
+                        <span class="ai-badge" id="aiModelBadge">阿里千问</span>
+                    </h3>
+                    <div class="ai-advice-content" id="aiAdviceContent"></div>
+                </div>
+                
+                <!-- 缓存统计 -->
+                <div class="cache-stats" id="cacheStats" style="display: none;">
+                    <h4>⚡ 缓存系统统计</h4>
+                    <div class="cache-stats-grid">
+                        <div class="cache-stat-item">
+                            <div class="label">第一层缓存命中率</div>
+                            <div class="value" id="layer1HitRate">0%</div>
+                        </div>
+                        <div class="cache-stat-item">
+                            <div class="label">第二层缓存命中率</div>
+                            <div class="value" id="layer2HitRate">0%</div>
+                        </div>
+                        <div class="cache-stat-item">
+                            <div class="label">总缓存条目</div>
+                            <div class="value" id="totalEntries">0</div>
+                        </div>
+                        <div class="cache-stat-item">
+                            <div class="label">总查询次数</div>
+                            <div class="value" id="totalQueries">0</div>
+                        </div>
+                    </div>
+                    <div class="cache-buttons">
+                        <button class="cache-btn" onclick="refreshCacheStats()">🔄 刷新统计</button>
+                        <button class="cache-btn" onclick="clearCache()">🗑️ 清空缓存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 加载 AI 引擎信息
+        fetch('/api/ai-info')
+            .then(response => response.json())
+            .then(info => {
+                document.getElementById('aiEngineName').textContent = 'AI 智能分析';
+                document.getElementById('aiModelBadge').textContent = 
+                    info.use_genspark ? `${info.engine_name} (${info.model})` : info.engine_name;
+            })
+            .catch(err => {
+                console.log('获取 AI 信息失败', err);
+            });
+        
+        // 加载示例
+        fetch('/api/examples')
+            .then(response => response.json())
+            .then(examples => {
+                const chipsContainer = document.getElementById('exampleChips');
+                examples.forEach(example => {
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.textContent = example;
+                    chip.onclick = () => {
+                        document.getElementById('queryInput').value = example;
+                    };
+                    chipsContainer.appendChild(chip);
+                });
+            });
+
+        // 获取建议
+        async function getAdvice() {
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                alert('请输入您的旅行需求');
+                return;
+            }
+
+            // 显示加载状态
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('submitBtn').disabled = true;
+
+            try {
+                const response = await fetch('/api/advice', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!response.ok) {
+                    throw new Error('请求失败');
+                }
+
+                const data = await response.json();
+                displayResults(data);
+
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                alert('获取建议失败：' + error.message);
+            } finally {
+                document.getElementById('submitBtn').disabled = false;
+            }
+        }
+
+        // 显示结果
+        function displayResults(data) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+
+            // 显示平台数据
+            const platformCards = document.getElementById('platformCards');
+            platformCards.innerHTML = '';
+            
+            for (const [platform, info] of Object.entries(data['旅游网站数据'])) {
+                const card = document.createElement('div');
+                card.className = 'platform-card';
+                card.innerHTML = `
+                    <h3>${platform}</h3>
+                    <div class="destinations">📍 ${info['推荐目的地'].join('、')}</div>
+                    <div class="feature">✨ ${info['特色']}</div>
+                    <div class="audience">👥 ${info['用户画像']}</div>
+                `;
+                platformCards.appendChild(card);
+            }
+
+            // 显示AI建议（格式化为 HTML）
+            const aiContent = document.getElementById('aiAdviceContent');
+            const aiAdvice = data['AI智能建议'] || '暂无AI建议';
+            aiContent.innerHTML = formatAIAdvice(aiAdvice);
+            
+            // 刷新缓存统计
+            refreshCacheStats();
+        }
+
+        // 格式化 AI 建议为 HTML
+        function formatAIAdvice(text) {
+            if (!text) return '<p style="color: #999;">暂无AI建议</p>';
+            
+            // 按行分割
+            const lines = text.split('\n');
+            let html = '';
+            let inList = false;
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    return;
+                }
+                
+                // 检测主标题（数字. 或 数字、开头）
+                if (/^(\d+[\.\、])\s*(.+)$/.test(line)) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    const match = line.match(/^(\d+[\.\、])\s*(.+)$/);
+                    html += `<h4>${match[1]} ${match[2]}</h4>`;
+                    return;
+                }
+                
+                // 检测列表项（- 或 • 或 * 开头）
+                if (/^[\-\•\*]\s+/.test(line)) {
+                    if (!inList) {
+                        html += '<ul>';
+                        inList = true;
+                    }
+                    const content = line.replace(/^[\-\•\*]\s+/, '');
+                    html += `<li>${formatInlineText(content)}</li>`;
+                    return;
+                }
+                
+                // 检测 Day 标记
+                if (/^Day\s*\d+/i.test(line)) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    html += `<h4 style="color: #764ba2; margin-top: 15px;">${line}</h4>`;
+                    return;
+                }
+                
+                // 普通段落
+                if (inList) {
+                    html += '</ul>';
+                    inList = false;
+                }
+                html += `<p>${formatInlineText(line)}</p>`;
+            });
+            
+            if (inList) {
+                html += '</ul>';
+            }
+            
+            return html;
+        }
+        
+        // 格式化行内文本
+        function formatInlineText(text) {
+            // 加粗：【xxx】或 **xxx**
+            text = text.replace(/【(.+?)】/g, '<strong>$1</strong>');
+            text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            
+            // 高亮价格
+            text = text.replace(/(\d+[\-~～]\d+元|\d+元)/g, '<span class="highlight">$1</span>');
+            
+            // 高亮时间
+            text = text.replace(/(\d+[\-~～]\d+天|\d+天)/g, '<span class="highlight">$1</span>');
+            text = text.replace(/(\d+[\-~～]\d+小时|\d+小时)/g, '<span class="highlight">$1</span>');
+            
+            // 高亮目的地（常见城市名）
+            const cities = ['北京', '上海', '杭州', '苏州', '成都', '重庆', '西安', '南京', 
+                          '厦门', '青岛', '大连', '三亚', '丽江', '桂林', '张家界', '黄山',
+                          '九寨沟', '西藏', '拉萨', '乌鲁木齐', '敦煌', '呼伦贝尔'];
+            cities.forEach(city => {
+                const regex = new RegExp(`(${city})`, 'g');
+                text = text.replace(regex, '<span class="destination-tag">$1</span>');
+            });
+            
+            return text;
+        }
+        
+        // 回车提交
+        document.getElementById('queryInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                getAdvice();
+            }
+        });
+        
+        // 生成 HTML 网页
+        async function generateHTML() {
+            const query = document.getElementById('queryInput').value.trim();
+            if (!query) {
+                alert('请输入您的旅行需求');
+                return;
+            }
+
+            // 显示加载状态
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('generateHtmlBtn').disabled = true;
+            
+            // 更新加载文本
+            document.querySelector('.loading p').textContent = '正在生成精美网页，请稍候（约30-60秒）...';
+
+            try {
+                const response = await fetch('/api/generate-html', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!response.ok) {
+                    throw new Error('生成失败');
+                }
+
+                const data = await response.json();
+                
+                // 在新窗口中打开生成的 HTML
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write(data.html);
+                newWindow.document.close();
+                
+                // 同时提供下载选项
+                const blob = new Blob([data.html], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `旅游行程_${new Date().getTime()}.html`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                alert('✅ HTML 网页已生成！\n\n1. 新窗口已打开预览\n2. 文件已自动下载到本地');
+                
+                // 刷新缓存统计
+                refreshCacheStats();
+
+            } catch (error) {
+                alert('生成失败：' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('generateHtmlBtn').disabled = false;
+                document.querySelector('.loading p').textContent = '正在为您生成旅行建议...';
+            }
+        }
+        
+        // 回车提交
+        document.getElementById('queryInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                getAdvice();
+            }
+        });
+        
+        // 缓存管理函数
+        async function refreshCacheStats() {
+            try {
+                const response = await fetch('/api/cache/stats');
+                if (!response.ok) {
+                    throw new Error('获取缓存统计失败');
+                }
+                
+                const stats = await response.json();
+                
+                // 显示缓存统计区域
+                document.getElementById('cacheStats').style.display = 'block';
+                
+                // 更新统计数据
+                document.getElementById('layer1HitRate').textContent = stats.layer1.hit_rate;
+                document.getElementById('layer2HitRate').textContent = stats.layer2.hit_rate;
+                
+                const totalEntries = stats.layer1.total_entries + stats.layer2.total_entries;
+                const totalQueries = stats.layer1.total_queries + stats.layer2.total_queries;
+                
+                document.getElementById('totalEntries').textContent = totalEntries;
+                document.getElementById('totalQueries').textContent = totalQueries;
+                
+            } catch (error) {
+                console.log('获取缓存统计失败', error);
+            }
+        }
+        
+        async function clearCache() {
+            if (!confirm('确定要清空所有缓存吗？')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/cache/clear', {
+                    method: 'POST'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('清空缓存失败');
+                }
+                
+                alert('✅ 缓存已清空');
+                refreshCacheStats();
+                
+            } catch (error) {
+                alert('清空缓存失败：' + error.message);
+            }
+        }
+        
+        // 页面加载时获取缓存统计
+        window.addEventListener('load', () => {
+            refreshCacheStats();
+        });
+    </script>
+</body>
+</html>
+
+
+

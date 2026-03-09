@@ -1,0 +1,30 @@
+# 股票分析系统依赖
+# 安装命令：pip3 install -r requirements_stock.txt
+
+# Web 框架
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# AI 和 LangChain
+langchain>=0.1.0
+langchain-community>=0.0.20
+dashscope>=1.14.0
+
+# 数据处理
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# 可选：更强大的股票数据获取
+# yfinance>=0.2.0          # Yahoo Finance API
+# akshare>=1.12.0          # A股数据
+# pandas>=2.0.0            # 数据分析
+# numpy>=1.24.0            # 数值计算
+
+# 可选：技术指标计算
+# ta-lib>=0.4.0            # 技术分析库
+# pandas-ta>=0.3.0         # Pandas 技术分析
+
+# 可选：新闻爬取
+# beautifulsoup4>=4.12.0   # 网页解析
+# lxml>=4.9.0              # XML 解析
+# newspaper3k>=0.2.8       # 新闻提取

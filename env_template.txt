@@ -1,0 +1,63 @@
+# ====================================================
+# 智能旅游推荐系统 - 环境变量配置
+# ====================================================
+# 将此文件复制为 .env 并填入你的 API 密钥
+
+# -------------------- AI 引擎选择 --------------------
+# USE_GENSPARK: 是否使用 Genspark（true/false，默认 false）
+USE_GENSPARK=false
+
+# GENSPARK_MODEL: Genspark 模型（仅当 USE_GENSPARK=true 时有效）
+# 可选模型：
+#   - OpenAI: gpt-4.1, gpt-5, gpt-5-pro, o1, o3, o3-pro
+#   - Claude: claude-opus-4, claude-sonnet-4, claude-sonnet-4-5
+#   - Gemini: gemini-2.5-pro, gemini-2.5-flash, gemini-2.0-flash
+#   - DeepSeek: deep-seek-v3, deep-seek-r1
+#   - Grok: grok-4-0709
+#   - 添加 -search 后缀启用联网搜索（如 gpt-4.1-search）
+GENSPARK_MODEL=gpt-4.1
+
+# -------------------- 阿里千问配置 --------------------
+# 默认 AI 引擎（当 USE_GENSPARK=false 时使用）
+# 获取地址：https://dashscope.console.aliyun.com/apiKey
+DASHSCOPE_API_KEY=your_dashscope_api_key_here
+
+# -------------------- Genspark 配置 --------------------
+# Genspark2API 服务配置（当 USE_GENSPARK=true 时必填）
+
+# API 密钥（对应 Genspark2API 的 API_SECRET）
+GENSPARK_API_KEY=your_genspark_api_key_here
+
+# API 基础地址（默认本地部署）
+GENSPARK_BASE_URL=http://localhost:7055/v1
+
+# -------------------- 部署 Genspark2API 说明 --------------------
+# 
+# 1️⃣  获取 Genspark Cookie：
+#    - 访问 https://www.genspark.ai 并登录
+#    - 按 F12 打开开发者工具 → Network 标签
+#    - 发送问题，找到请求中的 Cookie: session_id=xxxxx
+#
+# 2️⃣  Docker 部署 Genspark2API：
+#    docker run -d --name genspark2api \
+#      -p 7055:7055 \
+#      -e GS_COOKIE="session_id=你的cookie" \
+#      -e API_SECRET="your_api_secret_key" \
+#      deanxv/genspark2api:latest
+#
+# 3️⃣  或使用 Docker Compose：
+#    docker-compose -f docker-compose.genspark.yml up -d
+#
+# 4️⃣  配置本文件：
+#    GENSPARK_API_KEY=your_api_secret_key
+#    USE_GENSPARK=true
+#
+# -------------------- 缓存系统配置 --------------------
+# ENABLE_CACHE: 是否启用两层缓存（true/false，默认 true）
+ENABLE_CACHE=true
+
+# CACHE_SIMILARITY_THRESHOLD: 缓存相似度阈值（0.0-1.0，默认 0.8 = 80%）
+# 值越高，匹配越严格；值越低，匹配越宽松
+CACHE_SIMILARITY_THRESHOLD=0.8
+
+# ====================================================

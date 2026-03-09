@@ -1,0 +1,40 @@
+<!--history.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="title">📚 搜索历史</view>
+    <button 
+      class="clear-btn" 
+      bindtap="onClearHistory"
+      wx:if="{{history.length > 0}}"
+    >
+      清空
+    </button>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="history-list" wx:if="{{history.length > 0}}">
+    <view 
+      class="history-item" 
+      wx:for="{{history}}" 
+      wx:key="timestamp"
+      bindtap="onHistoryTap"
+      data-index="{{index}}"
+    >
+      <view class="history-content">
+        <view class="history-query">{{item.query}}</view>
+        <view class="history-time">{{item.timeStr}}</view>
+      </view>
+      <view class="history-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">暂无搜索历史</view>
+    <button class="empty-btn btn-primary" bindtap="onGoHome">
+      开始搜索
+    </button>
+  </view>
+</view>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📈 智能股票分析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #667eea;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .search-suggestions.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: #e8f0fe;
+        }
+
+        .suggestion-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .suggestion-code {
+            color: #666;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .suggestion-market {
+            float: right;
+            color: #667eea;
+            font-size: 12px;
+        }
+
+        .btn-analyze {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 28px;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .popular-stocks {
+            margin-top: 20px;
+        }
+
+        .popular-stocks h3 {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .stock-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stock-chip {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: 2px solid transparent;
+        }
+
+        .stock-chip:hover {
+            background: #e8f0fe;
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stock-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .info-value.positive {
+            color: #f44336;
+        }
+
+        .info-value.negative {
+            color: #4caf50;
+        }
+
+        .trading-suggestion {
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .trading-suggestion.success {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+        }
+
+        .trading-suggestion.warning {
+            background: linear-gradient(135deg, #ff9800 0%, #ffa726 100%);
+            color: white;
+        }
+
+        .trading-suggestion.danger {
+            background: linear-gradient(135deg, #f44336 0%, #ef5350 100%);
+            color: white;
+        }
+
+        .suggestion-action {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-reasons {
+            margin-top: 15px;
+        }
+
+        .suggestion-reasons li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .suggestion-reasons li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+        }
+
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .news-item:hover {
+            background: #e8f0fe;
+            transform: translateX(5px);
+        }
+
+        .news-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .news-meta {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .ai-analysis {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+
+        .ai-analysis pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.8;
+            color: #333;
+            font-family: inherit;
+        }
+
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .macro-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .macro-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .macro-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .btn-analyze {
+                margin-top: 0;
+            }
+
+            .macro-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>📈 智能股票分析系统</h1>
+            <p>AI 驱动 · 实时数据 · 新闻分析 · 智能预测</p>
+        </div>
+
+        <!-- 搜索区域 -->
+        <div class="search-section">
+            <form class="search-form" onsubmit="analyzeStock(event)">
+                <div class="input-group">
+                    <label for="stockInput">股票代码或名称 *</label>
+                    <input 
+                        type="text" 
+                        id="stockInput" 
+                        placeholder="例如：600519、贵州茅台、AAPL、苹果"
+                        required
+                        oninput="searchStock(this.value)"
+                        autocomplete="off"
+                    >
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+                <button type="submit" class="btn-analyze" id="analyzeBtn">
+                    🔍 开始分析
+                </button>
+            </form>
+
+            <!-- 热门股票 -->
+            <div class="popular-stocks">
+                <h3>🔥 热门股票</h3>
+                <div class="stock-chips" id="popularStocks"></div>
+            </div>
+        </div>
+
+        <!-- 加载动画 -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>AI 正在分析中，请稍候...</p>
+        </div>
+
+        <!-- 结果区域 -->
+        <div class="result-section" id="resultSection">
+            <div class="result-grid">
+                <!-- 股票信息 -->
+                <div class="card">
+                    <div class="card-title">📊 实时行情</div>
+                    <div id="stockInfo"></div>
+                </div>
+
+                <!-- 交易建议 -->
+                <div class="card">
+                    <div class="card-title">💡 交易建议</div>
+                    <div id="tradingSuggestion"></div>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <!-- 相关新闻 -->
+                <div class="card">
+                    <div class="card-title">📰 相关新闻</div>
+                    <ul class="news-list" id="stockNews"></ul>
+                </div>
+
+                <!-- 财经新闻 -->
+                <div class="card">
+                    <div class="card-title">🌐 财经要闻</div>
+                    <ul class="news-list" id="financialNews"></ul>
+                </div>
+            </div>
+
+            <!-- 宏观指标 -->
+            <div class="card">
+                <div class="card-title">📈 宏观经济指标</div>
+                <div id="macroIndicators"></div>
+            </div>
+
+            <!-- 国际形势分析 -->
+            <div class="card" id="internationalSection" style="display: none;">
+                <div class="card-title">🌍 国际形势分析</div>
+                
+                <!-- 地缘政治 -->
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">🌐 地缘政治</h4>
+                    <div id="geopoliticalEvents"></div>
+                </div>
+
+                <!-- 全球市场 -->
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #667eea; margin-bottom: 15px;">📊 全球市场表现</h4>
+                    <div id="globalMarkets"></div>
+                </div>
+
+                <!-- 国际新闻 -->
+                <div>
+                    <h4 style="color: #667eea; margin-bottom: 15px;">📰 国际重要新闻</h4>
+                    <ul class="news-list" id="internationalNews"></ul>
+                </div>
+            </div>
+
+            <!-- AI 分析 -->
+            <div class="ai-analysis">
+                <div class="card-title">🤖 AI 智能分析（含国际形势）</div>
+                <pre id="aiAnalysis"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let searchTimeout = null;
+
+        // 加载热门股票
+        async function loadPopularStocks() {
+            try {
+                const response = await fetch('/api/stock/popular');
+                const result = await response.json();
+                
+                if (result.code === 200) {
+                    const container = document.getElementById('popularStocks');
+                    container.innerHTML = result.data.map(stock => 
+                        `<div class="stock-chip" onclick="selectStock('${stock.code}', '${stock.name}')">
+                            ${stock.name} (${stock.code})
+                        </div>`
+                    ).join('');
+                }
+            } catch (error) {
+                console.error('加载热门股票失败:', error);
+            }
+        }
+
+        // 选择股票
+        function selectStock(code, name) {
+            document.getElementById('stockInput').value = `${name} (${code})`;
+            document.getElementById('searchSuggestions').classList.remove('active');
+        }
+
+        // 搜索股票（实时搜索）
+        async function searchStock(keyword) {
+            // 清除之前的定时器
+            if (searchTimeout) {
+                clearTimeout(searchTimeout);
+            }
+
+            const suggestionsDiv = document.getElementById('searchSuggestions');
+
+            // 如果输入为空，隐藏建议
+            if (!keyword || keyword.trim().length < 1) {
+                suggestionsDiv.classList.remove('active');
+                return;
+            }
+
+            // 延迟搜索，避免频繁请求
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/api/stock/search?keyword=${encodeURIComponent(keyword)}&limit=8`);
+                    const result = await response.json();
+
+                    if (result.code === 200 && result.data.length > 0) {
+                        suggestionsDiv.innerHTML = result.data.map(stock => 
+                            `<div class="suggestion-item" onclick="selectStock('${stock.code}', '${stock.name}')">
+                                <span class="suggestion-name">${stock.name}</span>
+                                <span class="suggestion-code">${stock.code}</span>
+                                <span class="suggestion-market">${stock.market}</span>
+                            </div>`
+                        ).join('');
+                        suggestionsDiv.classList.add('active');
+                    } else {
+                        suggestionsDiv.classList.remove('active');
+                    }
+                } catch (error) {
+                    console.error('搜索失败:', error);
+                    suggestionsDiv.classList.remove('active');
+                }
+            }, 300);
+        }
+
+        // 点击页面其他地方关闭建议
+        document.addEventListener('click', function(e) {
+            const suggestionsDiv = document.getElementById('searchSuggestions');
+            const inputDiv = document.getElementById('stockInput');
+            if (e.target !== inputDiv && !suggestionsDiv.contains(e.target)) {
+                suggestionsDiv.classList.remove('active');
+            }
+        });
+
+        // 分析股票
+        async function analyzeStock(event) {
+            event.preventDefault();
+            
+            const stockInput = document.getElementById('stockInput').value.trim();
+            
+            if (!stockInput) {
+                alert('请输入股票代码或名称');
+                return;
+            }
+
+            // 隐藏搜索建议
+            document.getElementById('searchSuggestions').classList.remove('active');
+
+            // 显示加载动画
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('analyzeBtn').disabled = true;
+
+            try {
+                const response = await fetch('/api/stock/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        stock_code: stockInput
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.code === 200) {
+                    displayResult(result.data);
+                } else {
+                    alert('分析失败：' + result.message);
+                }
+            } catch (error) {
+                console.error('分析失败:', error);
+                alert('分析失败，请检查网络连接');
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('analyzeBtn').disabled = false;
+            }
+        }
+
+        // 显示结果
+        function displayResult(data) {
+            // 显示股票信息
+            const stockInfo = data.stock_info;
+            const changeClass = stockInfo.change_percent >= 0 ? 'positive' : 'negative';
+            const changeSymbol = stockInfo.change_percent >= 0 ? '+' : '';
+            
+            document.getElementById('stockInfo').innerHTML = `
+                <div class="stock-info-grid">
+                    <div class="info-item">
+                        <div class="info-label">股票名称</div>
+                        <div class="info-value">${stockInfo.name}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">股票代码</div>
+                        <div class="info-value">${stockInfo.code}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">当前价格</div>
+                        <div class="info-value ${changeClass}">¥${stockInfo.current_price}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">涨跌幅</div>
+                        <div class="info-value ${changeClass}">${changeSymbol}${stockInfo.change_percent}%</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">成交量</div>
+                        <div class="info-value">${(stockInfo.volume / 10000).toFixed(2)}万手</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">成交额</div>
+                        <div class="info-value">${(stockInfo.amount / 100000000).toFixed(2)}亿</div>
+                    </div>
+                </div>
+            `;
+
+            // 显示交易建议
+            const suggestion = data.trading_suggestion;
+            document.getElementById('tradingSuggestion').innerHTML = `
+                <div class="trading-suggestion ${suggestion.color}">
+                    <div class="suggestion-action">建议：${suggestion.action}</div>
+                    <div>信心度：${suggestion.confidence}</div>
+                    <div>止损价：¥${suggestion.stop_loss}</div>
+                    <div>止盈价：¥${suggestion.take_profit}</div>
+                    <div class="suggestion-reasons">
+                        <strong>理由：</strong>
+                        <ul>
+                            ${suggestion.reasons.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="margin-top: 15px; font-size: 14px; opacity: 0.9;">
+                        ${suggestion.position_suggestion}
+                    </div>
+                </div>
+            `;
+
+            // 显示相关新闻
+            document.getElementById('stockNews').innerHTML = data.stock_news.map(news => `
+                <li class="news-item">
+                    <div class="news-title">${news.title}</div>
+                    <div class="news-meta">${news.source} · ${news.time}</div>
+                </li>
+            `).join('');
+
+            // 显示财经新闻
+            document.getElementById('financialNews').innerHTML = data.financial_news.map(news => `
+                <li class="news-item">
+                    <div class="news-title">${news.title}</div>
+                    <div class="news-meta">${news.source} · ${news.time}</div>
+                </li>
+            `).join('');
+
+            // 显示宏观指标
+            const macro = data.macro_indicators;
+            document.getElementById('macroIndicators').innerHTML = `
+                <h4 style="margin-bottom: 15px;">国内指标</h4>
+                <div class="macro-grid">
+                    <div class="macro-item">
+                        <div class="macro-label">GDP 增速</div>
+                        <div class="macro-value">${macro.domestic.gdp_growth}%</div>
+                    </div>
+                    <div class="macro-item">
+                        <div class="macro-label">CPI</div>
+                        <div class="macro-value">${macro.domestic.cpi}%</div>
+                    </div>
+                    <div class="macro-item">
+                        <div class="macro-label">PMI</div>
+                        <div class="macro-value">${macro.domestic.pmi}</div>
+                    </div>
+                </div>
+                <h4 style="margin: 20px 0 15px;">国际指标</h4>
+                <div class="macro-grid">
+                    <div class="macro-item">
+                        <div class="macro-label">美国 GDP</div>
+                        <div class="macro-value">${macro.international.us_gdp_growth}%</div>
+                    </div>
+                    <div class="macro-item">
+                        <div class="macro-label">美联储利率</div>
+                        <div class="macro-value">${macro.international.us_interest_rate}%</div>
+                    </div>
+                    <div class="macro-item">
+                        <div class="macro-label">黄金价格</div>
+                        <div class="macro-value">$${macro.international.gold}</div>
+                    </div>
+                </div>
+            `;
+
+            // 显示国际形势分析
+            if (data.international_situation) {
+                const intl = data.international_situation;
+                
+                // 地缘政治事件
+                if (intl.geopolitical && intl.geopolitical.length > 0) {
+                    document.getElementById('geopoliticalEvents').innerHTML = intl.geopolitical.map(event => {
+                        const impactColor = event.impact === 'positive' ? '#4caf50' : event.impact === 'negative' ? '#f44336' : '#ff9800';
+                        return `
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid ${impactColor};">
+                                <div style="font-weight: 600; color: #333; margin-bottom: 8px;">${event.event}</div>
+                                <div style="font-size: 14px; color: #666; margin-bottom: 5px;">${event.description}</div>
+                                <div style="font-size: 12px; color: #999;">影响板块: ${event.affected_sectors.join(', ')}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                // 全球市场表现
+                if (intl.global_markets) {
+                    const markets = intl.global_markets;
+                    document.getElementById('globalMarkets').innerHTML = `
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 14px; color: #666; margin-bottom: 5px;">美股</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">
+                                    ${markets.us_markets.sentiment === 'optimistic' ? '📈 乐观' : '📊 中性'}
+                                </div>
+                                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                                    标普 ${markets.us_markets.sp500.change > 0 ? '+' : ''}${markets.us_markets.sp500.change}%
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 14px; color: #666; margin-bottom: 5px;">欧股</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">
+                                    ${markets.european_markets.sentiment === 'cautiously_optimistic' ? '📊 谨慎乐观' : '📊 中性'}
+                                </div>
+                                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                                    DAX ${markets.european_markets.dax.change > 0 ? '+' : ''}${markets.european_markets.dax.change}%
+                                </div>
+                            </div>
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 14px; color: #666; margin-bottom: 5px;">亚股</div>
+                                <div style="font-size: 16px; font-weight: 600; color: #667eea;">
+                                    ${markets.asian_markets.sentiment === 'positive' ? '📈 积极' : '📊 中性'}
+                                </div>
+                                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                                    恒指 ${markets.asian_markets.hangseng.change > 0 ? '+' : ''}${markets.asian_markets.hangseng.change}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 国际新闻
+                if (data.international_news && data.international_news.length > 0) {
+                    document.getElementById('internationalNews').innerHTML = data.international_news.map(news => {
+                        const impactEmoji = news.impact === 'positive' ? '📈' : news.impact === 'negative' ? '📉' : '📊';
+                        return `
+                            <li class="news-item">
+                                <div class="news-title">${impactEmoji} ${news.title}</div>
+                                <div class="news-meta">${news.source} · ${news.region} · ${news.time}</div>
+                            </li>
+                        `;
+                    }).join('');
+                }
+
+                document.getElementById('internationalSection').style.display = 'block';
+            }
+
+            // 显示 AI 分析
+            document.getElementById('aiAnalysis').textContent = data.ai_analysis;
+
+            // 显示结果区域
+            document.getElementById('resultSection').classList.add('active');
+            
+            // 滚动到结果区域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 页面加载时初始化
+        window.onload = function() {
+            loadPopularStocks();
+        };
+    </script>
+</body>
+</html>

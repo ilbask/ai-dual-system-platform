@@ -1,0 +1,131 @@
+<!--stock.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="title">📈 股票分析</view>
+    <view class="subtitle">AI 智能分析 · 实时预测</view>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="input-wrapper">
+      <input 
+        class="stock-input"
+        placeholder="股票代码或名称（如：600519、贵州茅台、AAPL、苹果）"
+        value="{{stockInput}}"
+        bindinput="onStockInput"
+      />
+    </view>
+    <button 
+      class="analyze-btn btn-primary"
+      bindtap="onAnalyze"
+      disabled="{{loading || !stockInput}}"
+      loading="{{loading}}"
+    >
+      {{loading ? '分析中...' : '开始分析'}}
+    </button>
+  </view>
+
+  <!-- 热门股票 -->
+  <view class="popular-section" wx:if="{{!loading && !result}}">
+    <view class="section-title">🔥 热门股票</view>
+    <view class="stock-chips">
+      <view 
+        class="stock-chip"
+        wx:for="{{popularStocks}}"
+        wx:key="code"
+        bindtap="onSelectStock"
+        data-code="{{item.code}}"
+        data-name="{{item.name}}"
+      >
+        {{item.name}} ({{item.code}})
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果区域 -->
+  <view class="result-section" wx:if="{{result}}">
+    <!-- 实时行情 -->
+    <view class="card">
+      <view class="card-title">📊 实时行情</view>
+      <view class="stock-info">
+        <view class="info-row">
+          <view class="info-item">
+            <view class="info-label">股票名称</view>
+            <view class="info-value">{{result.stock_info.name}}</view>
+          </view>
+          <view class="info-item">
+            <view class="info-label">股票代码</view>
+            <view class="info-value">{{result.stock_info.code}}</view>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="info-item">
+            <view class="info-label">当前价格</view>
+            <view class="info-value {{result.stock_info.change_percent >= 0 ? 'positive' : 'negative'}}">
+              ¥{{result.stock_info.current_price}}
+            </view>
+          </view>
+          <view class="info-item">
+            <view class="info-label">涨跌幅</view>
+            <view class="info-value {{result.stock_info.change_percent >= 0 ? 'positive' : 'negative'}}">
+              {{result.stock_info.change_percent >= 0 ? '+' : ''}}{{result.stock_info.change_percent}}%
+            </view>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="info-item">
+            <view class="info-label">成交量</view>
+            <view class="info-value">{{(result.stock_info.volume / 10000).toFixed(2)}}万手</view>
+          </view>
+          <view class="info-item">
+            <view class="info-label">成交额</view>
+            <view class="info-value">{{(result.stock_info.amount / 100000000).toFixed(2)}}亿</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交易建议 -->
+    <view class="card">
+      <view class="card-title">💡 交易建议</view>
+      <view class="trading-suggestion {{result.trading_suggestion.color}}">
+        <view class="suggestion-action">建议：{{result.trading_suggestion.action}}</view>
+        <view class="suggestion-detail">信心度：{{result.trading_suggestion.confidence}}</view>
+        <view class="suggestion-detail">止损价：¥{{result.trading_suggestion.stop_loss}}</view>
+        <view class="suggestion-detail">止盈价：¥{{result.trading_suggestion.take_profit}}</view>
+        <view class="suggestion-reasons">
+          <view class="reason-title">理由：</view>
+          <view class="reason-item" wx:for="{{result.trading_suggestion.reasons}}" wx:key="index">
+            • {{item}}
+          </view>
+        </view>
+        <view class="suggestion-position">{{result.trading_suggestion.position_suggestion}}</view>
+      </view>
+    </view>
+
+    <!-- 相关新闻 -->
+    <view class="card">
+      <view class="card-title">📰 相关新闻</view>
+      <view class="news-list">
+        <view class="news-item" wx:for="{{result.stock_news}}" wx:key="index">
+          <view class="news-title">{{item.title}}</view>
+          <view class="news-meta">{{item.source}} · {{item.time}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI 分析 -->
+    <view class="card">
+      <view class="card-title">🤖 AI 智能分析</view>
+      <view class="ai-analysis">{{result.ai_analysis}}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="action-btn btn-secondary" bindtap="onNewAnalysis">
+        🔍 新的分析
+      </button>
+    </view>
+  </view>
+</view>

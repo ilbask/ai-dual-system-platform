@@ -1,0 +1,108 @@
+# LLM_integrated 项目目录结构（优化后）
+# 生成日期：2026-01-29
+
+LLM_integrated/                                 # 项目根目录
+│
+├── 📄 README.md                                # 项目主文档
+├── 📄 app.py                                   # Flask Web 应用入口
+├── 📄 travel_advisor.py                        # 旅游建议核心逻辑
+├── 📄 env_template.txt                         # 环境变量配置模板
+├── 📄 optimize_structure.sh                    # 目录结构优化脚本（工具）
+│
+├── 📁 templates/                               # HTML 模板目录
+│   └── 📄 index.html                           # Web 应用主页面
+│
+├── 📁 static/                                  # 静态资源目录
+│   └── 📁 images/                              # 图片资源
+│       ├── 🖼️ miniprogram_icon_v1.png           # 小程序图标-方案1（41KB）
+│       ├── 🖼️ miniprogram_icon_v2.png           # 小程序图标-方案2（43KB）⭐推荐
+│       └── 🖼️ miniprogram_icon_v3.png           # 小程序图标-方案3（41KB）
+│
+├── 📁 scripts/                                 # 脚本文件目录
+│   ├── 📁 installation/                        # 安装脚本
+│   │   ├── 🔧 install_dependencies.sh          # 安装 Python 依赖
+│   │   └── 🔧 install_web_dependencies.sh      # 安装 Web 依赖（Flask）
+│   │
+│   └── 📁 deployment/                          # 部署脚本
+│       ├── 🚀 start_travel_web.sh              # 启动服务（前台运行）
+│       ├── 🚀 start_travel_web_bg.sh           # 启动服务（后台运行）
+│       └── 🛑 stop_travel_web.sh               # 停止服务
+│
+├── 📁 docs/                                    # 文档目录
+│   ├── 📖 QUICK_START_WEB.md                   # Web 应用快速开始指南
+│   ├── 📖 START_TRAVEL_SYSTEM.md               # 旅游系统详细说明
+│   └── 📖 OPTIMIZATION_SUMMARY.md              # 项目优化总结文档
+│
+├── 📁 logs/                                    # 日志文件目录
+│   ├── 📝 llm_agent.log                        # AI 代理日志
+│   └── 📝 travel_web.log                       # Web 服务日志
+│
+└── 📁 archive/                                 # 归档目录（可删除）
+    │
+    ├── 📁 old_llm_comparison/                  # 旧的 LLM 对比工具
+    │   ├── large_model_comparison_agent.py     # 多模型对比主程序
+    │   ├── llm_comparison_result.png           # 对比结果图表
+    │   ├── start.sh                            # 启动脚本
+    │   ├── start_background.sh                 # 后台启动脚本
+    │   ├── status.sh                           # 状态查询脚本
+    │   └── stop.sh                             # 停止脚本
+    │
+    ├── 📁 test_files/                          # 测试文件
+    │   ├── test_dependencies.py                # 依赖测试脚本
+    │   ├── test_font.py                        # 字体测试脚本
+    │   ├── font_test_result.png                # 字体测试结果
+    │   ├── crop_icon_sips.sh                   # 图片裁剪脚本
+    │   └── crop_miniprogram_icon.sh            # 小程序图标裁剪脚本
+    │
+    └── 📁 docs/                                # 旧文档
+        ├── README_OLD_LLM_COMPARISON.md        # 旧版 README
+        ├── CHANGELOG.md                        # 更新日志
+        ├── QUICK_START.md                      # 旧版快速开始
+        └── TRAVEL_README.md                    # 旧版旅游系统文档
+
+
+═══════════════════════════════════════════════════════════════════
+
+📊 统计信息：
+
+核心文件：       5 个
+模板文件：       1 个
+静态资源：       3 个图片
+脚本文件：       5 个
+文档文件：       3 个（+ 4个归档）
+日志文件：       2 个
+归档文件：       15 个（约 392KB）
+
+总目录数：       9 个
+活跃文件：       19 个（不含归档）
+总文件数：       34 个（含归档）
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 核心文件说明：
+
+1. app.py                   - Flask Web 应用主程序
+2. travel_advisor.py        - 旅游推荐核心逻辑（AI + 数据整合）
+3. README.md                - 项目主文档（快速上手）
+4. env_template.txt         - 环境变量配置模板
+5. templates/index.html     - Web 界面
+
+═══════════════════════════════════════════════════════════════════
+
+🚀 快速启动：
+
+1. 安装依赖：    cd scripts/installation && ./install_dependencies.sh
+2. 配置环境：    cp env_template.txt .env (编辑填入 API 密钥)
+3. 启动服务：    cd scripts/deployment && ./start_travel_web.sh
+4. 访问应用：    http://localhost:5001
+
+═══════════════════════════════════════════════════════════════════
+
+🗑️ 清理建议：
+
+如果确认不需要恢复旧版本功能，可以删除 archive/ 目录：
+    rm -rf archive/
+
+可节省空间：约 392KB
+
+═══════════════════════════════════════════════════════════════════

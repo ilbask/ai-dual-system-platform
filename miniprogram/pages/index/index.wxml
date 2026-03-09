@@ -1,0 +1,95 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 头部标题 -->
+  <view class="header">
+    <view class="title">🌏 智能旅游推荐</view>
+    <view class="subtitle">AI 为你规划完美旅程</view>
+    <view class="ai-info" wx:if="{{aiInfo}}">
+      <text class="ai-badge">{{aiInfo.engine_name}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索输入区域 -->
+  <view class="search-section">
+    <view class="input-wrapper">
+      <textarea
+        class="search-input"
+        placeholder="描述你的旅行需求，例如：想去海边度假，放松心情，预算5000元左右"
+        placeholder-style="color: #999999"
+        value="{{query}}"
+        bindinput="onQueryInput"
+        maxlength="200"
+        auto-height
+      />
+      <view class="char-count">{{query.length}}/200</view>
+    </view>
+
+    <button 
+      class="search-btn btn-primary" 
+      bindtap="onSearch"
+      disabled="{{loading || !query}}"
+      loading="{{loading}}"
+    >
+      {{loading ? '正在生成推荐...' : '获取推荐'}}
+    </button>
+  </view>
+
+  <!-- 示例查询 -->
+  <view class="examples-section" wx:if="{{!loading}}">
+    <view class="section-title">💡 试试这些</view>
+    <view class="examples-list">
+      <view 
+        class="example-item" 
+        wx:for="{{examples}}" 
+        wx:key="index"
+        bindtap="onExampleTap"
+        data-query="{{item}}"
+      >
+        <text class="example-icon">✨</text>
+        <text class="example-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能特性 -->
+  <view class="features-section" wx:if="{{!loading}}">
+    <view class="section-title">⭐ 核心特性</view>
+    <view class="features-grid">
+      <view class="feature-item">
+        <view class="feature-icon">🤖</view>
+        <view class="feature-title">AI 智能分析</view>
+        <view class="feature-desc">深度理解需求</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🌐</view>
+        <view class="feature-title">多平台数据</view>
+        <view class="feature-desc">整合5大平台</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">⚡</view>
+        <view class="feature-title">智能缓存</view>
+        <view class="feature-desc">秒速响应</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🎯</view>
+        <view class="feature-title">精准匹配</view>
+        <view class="feature-desc">个性化推荐</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 缓存统计（可选） -->
+  <view class="cache-stats" wx:if="{{cacheStats && !loading}}">
+    <view class="stats-title">📊 缓存统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{cacheStats.layer1.hit_rate}}</view>
+        <view class="stat-label">第一层命中率</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{cacheStats.layer2.hit_rate}}</view>
+        <view class="stat-label">第二层命中率</view>
+      </view>
+    </view>
+  </view>
+</view>

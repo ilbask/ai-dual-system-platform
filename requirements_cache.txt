@@ -1,0 +1,12 @@
+# 缓存系统依赖（可选）
+# 安装命令：pip3 install -r requirements_cache.txt
+
+# 基础缓存功能（已包含在标准库中）
+# 不需要额外安装
+
+# 高级语义相似度匹配（推荐）
+sentence-transformers>=2.2.0
+torch>=2.0.0
+
+# 或者使用轻量级的文本嵌入库（备选）
+# transformers>=4.30.0

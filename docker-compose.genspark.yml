@@ -1,0 +1,54 @@
+# Genspark2API Docker Compose 配置
+# 用于将 Genspark 封装为 OpenAI 兼容接口
+
+version: '3.4'
+
+services:
+  genspark2api:
+    image: deanxv/genspark2api:latest
+    container_name: genspark2api
+    restart: always
+    ports:
+      - "7055:7055"
+    volumes:
+      - ./data/genspark:/app/genspark2api/data
+    environment:
+      # ========== 必填配置 ==========
+      
+      # Genspark Cookie（session_id=xxxxx）
+      # 获取方式：
+      #   1. 访问 https://www.genspark.ai 并登录
+      #   2. 按 F12 打开开发者工具 → Network 标签
+      #   3. 发送任意问题，找到请求头中的 Cookie
+      #   4. 复制 session_id=xxxxx 部分
+      - GS_COOKIE=session_id=你的cookie值
+      
+      # API 密钥（自定义，LangChain 中使用此值）
+      - API_SECRET=your_api_secret_key
+      
+      # ========== 可选配置 ==========
+      
+      # 时区
+      - TZ=Asia/Shanghai
+      
+      # 网络代理（如需翻墙）
+      # - PROXY_URL=http://your-proxy:port
+      
+      # 是否自动删除对话记录（0=不删，1=删）
+      - AUTO_DEL_CHAT=0
+      
+      # 是否隐藏推理过程（0=显示，1=隐藏）
+      - REASONING_HIDE=0
+      
+      # IP 请求频率限制（次/分钟）
+      - REQUEST_RATE_LIMIT=60
+      
+      # 模型自动映射（0=关闭，1=开启）
+      - AUTO_MODEL_CHAT_MAP_TYPE=1
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7055"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

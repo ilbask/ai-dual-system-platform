@@ -1,0 +1,104 @@
+/* pages/history/history.wxss */
+.container {
+  padding: 32rpx;
+  min-height: 100vh;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.clear-btn {
+  background: transparent;
+  color: #ff4d4f;
+  border: none;
+  font-size: 28rpx;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+/* 历史列表 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.history-item {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.history-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.history-content {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.history-query {
+  font-size: 30rpx;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.history-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.history-arrow {
+  font-size: 48rpx;
+  color: #d9d9d9;
+  font-weight: 300;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 160rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999999;
+  margin-bottom: 60rpx;
+}
+
+.empty-btn {
+  width: 400rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0 auto;
+}

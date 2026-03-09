@@ -1,0 +1,243 @@
+/* pages/stock/stock.wxss */
+.container {
+  padding: 32rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 头部 */
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 搜索区域 */
+.search-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.input-wrapper {
+  margin-bottom: 20rpx;
+}
+
+.stock-input {
+  width: 100%;
+  padding: 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.analyze-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  margin-top: 12rpx;
+}
+
+/* 热门股票 */
+.popular-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.stock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.stock-chip {
+  padding: 16rpx 28rpx;
+  background: white;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.stock-chip:active {
+  transform: scale(0.95);
+}
+
+/* 结果区域 */
+.result-section {
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 股票信息 */
+.stock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.info-item {
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.info-value.positive {
+  color: #f44336;
+}
+
+.info-value.negative {
+  color: #4caf50;
+}
+
+/* 交易建议 */
+.trading-suggestion {
+  padding: 32rpx;
+  border-radius: 16rpx;
+  color: white;
+}
+
+.trading-suggestion.success {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+}
+
+.trading-suggestion.warning {
+  background: linear-gradient(135deg, #ff9800 0%, #ffa726 100%);
+}
+
+.trading-suggestion.danger {
+  background: linear-gradient(135deg, #f44336 0%, #ef5350 100%);
+}
+
+.suggestion-action {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.suggestion-detail {
+  font-size: 28rpx;
+  margin-bottom: 8rpx;
+}
+
+.suggestion-reasons {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.reason-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.reason-item {
+  font-size: 26rpx;
+  margin-bottom: 8rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.reason-item:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+}
+
+.suggestion-position {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.3);
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+/* 新闻列表 */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.news-item {
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #667eea;
+}
+
+.news-title {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+
+.news-meta {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* AI 分析 */
+.ai-analysis {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 操作按钮 */
+.actions {
+  margin-top: 40rpx;
+}
+
+.action-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+}
